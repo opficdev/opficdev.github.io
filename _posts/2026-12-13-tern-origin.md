@@ -1,7 +1,7 @@
 ---
 title: "tern을 만든 첫 2주"
 date: "2026-12-13T00:00:00Z"
-excerpt: "T3 Code가 내 Mac에서 무거워서 Rust와 GPUI로 다시 만든 tern의 첫 2주 동안 시도한 것과 바꾼 것, 남은 한계를 정리"
+excerpt: "T3 Code가 내 Mac에서 무거워서 Rust와 GPUI로 다시 만든 tern의 첫 2주 동안 시도한 것과 바꾼 것과 남은 한계를 정리"
 tags: ["개발 도구","tern","Rust","GPUI"]
 ---
 
@@ -104,9 +104,9 @@ Tauri, Lynx, GPUI를 비교했다.
 - **Lynx:** 자료를 찾아보고 아직은 이르다고 판단했다. 2025년에 공개된 프레임워크다. 개발 도중에 필요한 기능을 지원하지 않으면 난감할 것 같았다.
 - **GPUI:** Zed 편집기를 위해 만든 프레임워크로 Metal로 화면을 직접 그린다. Discord가 데스크탑 앱을 Rust로 다시 만드는 Phoenix 프로젝트에서 GPUI를 쓴다는 것을 확인했다. 그런 대규모 앱에서도 쓰는 기술이라면 개인 프로젝트에도 충분하다고 생각했다.
 
-그래서 GPUI로 정했다. 실제 의존성은 GPUI 스냅숏과 gpui-component를 하나로 묶은 gpui-kit 0.11이다.
+그래서 GPUI로 정했다. 실제 의존성은 GPUI 스냅샷과 gpui-component를 하나로 묶은 gpui-kit 0.11이다.
 
-감수한 단점은 필요한 수정을 직접 포크해서 해야 한다는 점이다. 툴팁의 전환 애니메이션을 끄려고 gpui-kit을 포크했다. CJK 강조 처리를 고치려고 markdown-rs도 포크했다. 포크를 둘 곳이 필요해서 12월 3일에 organization `terndotdev`를 만들고 저장소를 옮겼다. 이름은 Tern.js와 컨테이너 SBOM 도구 Tern과 겹친다. 다른 후보를 찾아봤지만 결국 tern을 그대로 쓰기로 했다. gpui-kit에는 툴팁 전환 애니메이션을 끄는 옵션을 제안했다. 메인테이너가 API를 다듬어 머지해 주었고 지금은 그 옵션을 쓴다.
+감수한 단점은 필요한 수정을 직접 포크해서 해야 한다는 점이다. 툴팁의 전환 애니메이션을 끄려고 gpui-kit을 포크했다. CJK 강조 처리를 고치려고 markdown-rs도 포크했다. 포크를 둘 곳이 필요해서 12월 3일에 organization `terndotdev`를 만들고 저장소를 옮겼다. gpui-kit에는 Tooltip 전환 애니메이션을 끄는 옵션을 제안했다. 메인테이너가 API를 다듬어 머지해 주었고 지금은 그 옵션을 쓴다.
 
 ### 서버 전환 검증: 비교 하네스
 
