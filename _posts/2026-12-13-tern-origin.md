@@ -42,7 +42,7 @@ Orca도 함께 써 봤다. 하지만 Orca 역시 T3 Code처럼 Electron으로 �
 - **웹 기술로 그리는 화면:** 목표는 성능 개선이었다. 그런데 브라우저 엔진이나 웹뷰 위에서 동작하는 화면을 만드는 것은 그 목표와 모순이라고 봤다. 브라우저에서 여는 웹 버전도, 웹 기술로 만든 데스크탑 앱도 만들지 않는다. 그래서 웹 엔진 없이 화면을 직접 그리는 macOS 데스크탑 앱을 기준으로 정했다.
 - **Windows:** 빌드와 CI, WebView2 미리보기, 데스크탑 기능을 이슈로 만들었다. 하지만 이번에는 진행하지 않기로 하고 닫았다.
 - **T3 Code와의 데이터 공유:** T3 Code의 스레드와 설정을 가져오지 않는다. 두 앱은 아무것도 공유하지 않는다.
-- **Claude 자격 증명 보관:** tern이 Claude 계정의 로그인 정보를 직접 들고 있지 않는다. 이유는 뒤의 결정 절에 적었다.
+- **Claude 자격 증명 보관:** 지금 빌드는 Claude 계정의 로그인 정보를 tern의 키체인 항목에 보관한다. 첫 배포 전에 이 방식을 없애기로 했다. 이유는 뒤의 결정 절에 적었다.
 - **T3 Code의 이름과 로고:** 화면 구성은 참고했지만 이름과 로고는 쓰지 않는다.
 
 ## 작게 만들어 보고 배운 것
@@ -128,14 +128,14 @@ own mode의 각 단계는 비교 하네스로 검증했다. 같은 시나리오�
 
 첫 배포는 12월 12일이 목표였다. 배포 전에 tern이 앱에 함께 넣던 Claude Agent SDK의 라이선스를 확인했다. 라이선스는 `All rights reserved`였다. Anthropic 문서에서도 재배포를 허락하는 문구를 찾지 못했다.
 
-같이 확인하다 보니 계정 기능에도 문제가 있었다. tern은 Claude 계정을 여러 개 등록해 두고 한도에 닿으면 다른 계정으로 바꾸는 기능이 있었다. 이를 위해 OAuth 자격 증명을 직접 보관하고 갱신했다. Claude Code의 법률 및 규정 준수 문서는 서드파티 개발자가 Claude.ai 자격 증명이나 세션 토큰을 수집, 저장, 중개해서는 안 된다고 적고 있다(원문: `may not collect, store, or intermediate Claude.ai credentials or session tokens`).
+같이 확인하다 보니 계정 기능에도 문제가 있었다. tern은 Claude 계정을 여러 개 등록해 두고 한도에 닿으면 다른 계정으로 바꾸는 기능이 있었다. 이를 위해 계정마다 OAuth 자격 증명을 tern의 키체인 항목에 보관하고 갱신한다. Claude Code의 법률 및 규정 준수 문서는 서드파티 개발자가 Claude.ai 자격 증명이나 세션 토큰을 수집, 저장, 중개해서는 안 된다고 적고 있다(원문: `may not collect, store, or intermediate Claude.ai credentials or session tokens`).
 
-그래서 두 가지를 바꿨다.
+그래서 두 가지를 바꾸기로 했다.
 
 - **SDK:** 앱에 넣지 않는다. 설정에서 설치를 고르거나 Claude에 첫 메시지를 보낼 때 설치할지 묻는다. 사용자가 설치를 고르면 `tern-server`가 npm 레지스트리에서 고정된 버전을 받는다. SHA-512로 검증한 뒤 서버 데이터 폴더에 설치한다.
-- **계정:** tern이 자격 증명을 보관하지 않는다. Orca와 T3 Code처럼 계정마다 Claude Code 설정 폴더를 따로 둔다.
+- **계정:** tern이 자격 증명을 보관하지 않게 바꾼다. Orca와 T3 Code처럼 계정마다 Claude Code 설정 폴더를 따로 둔다.
 
-감수한 단점은 두 가지다. 사용자는 Claude를 처음 쓸 때 SDK 설치를 한 번 더 거쳐야 한다. 첫 배포도 일주일 밀렸다. `1.20261212.0` 마일스톤은 배포 없이 닫았다. 첫 배포는 12월 19일 `1.20261219.0`을 목표로 다시 잡았다. SDK는 12월 13일 새벽에 앱에서 뺐다. 계정 쪽은 아직 진행 중이다.
+감수한 단점은 두 가지다. 사용자는 Claude를 처음 쓸 때 SDK 설치를 한 번 더 거쳐야 한다. 첫 배포도 일주일 밀렸다. `1.20261212.0` 마일스톤은 배포 없이 닫았다. 첫 배포는 12월 19일 `1.20261219.0`을 목표로 다시 잡았다. SDK는 12월 13일 새벽에 앱에서 뺐다. 계정 쪽은 아직 진행 중이라 지금 빌드는 여전히 자격 증명을 키체인에 보관한다.
 
 <img class="theme-image--dark" src="/assets/images/posts/tern-origin/claude-sdk-consent-dark.png" alt="Claude Agent SDK 설치 동의 화면">
 <img class="theme-image--light" src="/assets/images/posts/tern-origin/claude-sdk-consent-light.png" alt="Claude Agent SDK 설치 동의 화면">
