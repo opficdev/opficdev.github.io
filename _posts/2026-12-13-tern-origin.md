@@ -126,9 +126,9 @@ own mode의 각 단계는 비교 하네스로 검증했다. 같은 시나리오�
 
 ### SDK를 앱에 넣지 않기
 
-첫 배포는 12월 12일이 목표였다. 배포 전에 tern이 앱에 함께 넣던 Claude Agent SDK의 라이선스를 확인했다. 라이선스는 "All rights reserved"였다. Anthropic 문서에서도 재배포를 허락하는 문구를 찾지 못했다.
+첫 배포는 12월 12일이 목표였다. 배포 전에 tern이 앱에 함께 넣던 Claude Agent SDK의 라이선스를 확인했다. 라이선스는 `All rights reserved`였다. Anthropic 문서에서도 재배포를 허락하는 문구를 찾지 못했다.
 
-같이 확인하다 보니 계정 기능에도 문제가 있었다. tern은 Claude 계정을 여러 개 등록해 두고 한도에 닿으면 다른 계정으로 바꾸는 기능이 있었다. 이를 위해 OAuth 자격 증명을 직접 보관하고 갱신했다. Claude Code의 법률 및 규정 준수 문서는 서드파티 개발자가 Claude.ai 자격 증명이나 세션 토큰을 수집, 저장, 중개해서는 안 된다고 적고 있다(원문: "may not collect, store, or intermediate Claude.ai credentials or session tokens").
+같이 확인하다 보니 계정 기능에도 문제가 있었다. tern은 Claude 계정을 여러 개 등록해 두고 한도에 닿으면 다른 계정으로 바꾸는 기능이 있었다. 이를 위해 OAuth 자격 증명을 직접 보관하고 갱신했다. Claude Code의 법률 및 규정 준수 문서는 서드파티 개발자가 Claude.ai 자격 증명이나 세션 토큰을 수집, 저장, 중개해서는 안 된다고 적고 있다(원문: `may not collect, store, or intermediate Claude.ai credentials or session tokens`).
 
 그래서 두 가지를 바꿨다.
 
