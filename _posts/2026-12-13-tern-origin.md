@@ -1,5 +1,5 @@
 ---
-title: "tern이 세상에 나오게 된 스토리"
+title: "tern을 만든 첫 2주"
 date: "2026-12-13T00:00:00Z"
 excerpt: "T3 Code가 내 Mac에서 무거워서 Rust와 GPUI로 다시 만든 tern의 첫 2주 동안 시도한 것과 바꾼 것, 남은 한계를 정리"
 tags: ["개발 도구","tern","Rust","GPUI"]
